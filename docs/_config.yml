@@ -58,9 +58,9 @@ project:
   # For no layout jump, make the poster a frame of the video (same aspect ratio).
   teaser:
     src: "figures/teaser.mp4"
-    poster: "figures/teaser-poster.jpg"
+    poster: "figures/teaser-poster.jpeg"
     alt: "Detections and final-layer encoder attention for DETR-R50 and DINO-Swin-L on a benign image, under AFOG, and under our attack. Under our attack the detections vanish or become a single wrong box and the attention loses its structure."
-    caption: "**Detections and final-layer encoder attention** for DETR-R50 (top) and DINO-Swin-L (bottom). AFOG leaves the attention partly intact and several objects are still detected, whereas **our attack corrupts the attention and detection collapses.**"
+    caption: ""
 
   bibtex: |
     @article{jayasundara2026corrupting,
