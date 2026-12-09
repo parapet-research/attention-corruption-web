@@ -1,67 +1,84 @@
 # =============================================================================
 #  AUTHORS
 # =============================================================================
-#  `list`         the author line under the title
-#  `affiliations` the numbered institutions under it
+#  Photos: drop square images in assets/images/authors/ and set `photo:` to the
+#  filename. Any author without one gets a circle with their initials instead,
+#  so the row still looks deliberate while you collect the rest.
 #
-#  Each author's `affil` is a LIST of keys from `affiliations` below, so an
-#  author with two institutions gets both superscripts: affil: [qut, a-star]
+#  Set `show_photos: false` for the compact text-only author line with numbered
+#  affiliation superscripts.
 #
-#  Optional per author:
-#    url    - personal page; the name becomes a link
-#    photo  - file in assets/images/authors/ , e.g. "jane-doe.jpg"
-#             Square images look best; they are cropped to a circle.
-#             Omit it and a circle with the author's initials is drawn instead,
-#             so the page never looks broken while you collect photos.
-#    equal  - true to mark with * for equal contribution
-#    note   - any other marker you want after the name, e.g. "†"
-#
-#  `show_photos` picks between the two layouts:
-#    false (default) - compact conference-style line: names side by side with
-#                      numbered affiliation superscripts, affiliations listed
-#                      underneath. Best for long author lists; photos ignored.
-#    true            - a row of circular photos, each with name and affiliation.
-#                      Authors without a `photo` get an initials monogram.
+#  TODO: add personal page URLs and photos as you gather them.
 # =============================================================================
 
+# false = compact text line: names side by side with numbered affiliation
+# superscripts, affiliations listed underneath. Photos are ignored entirely.
 show_photos: false
 
-# Shown under the author photos when at least one author has `equal: true`.
 equal_note: "Equal contribution"
 
 list:
-  - name: "First Author"
-    url: "https://example.com"
-    photo: ""                    # e.g. "first-author.jpg"
-    affil: [uni-a]
-    equal: true
-
-  - name: "Second Author"
+  - name: "Ridma Jayasundara"
     url: ""
     photo: ""
-    affil: [uni-a, uni-b]
-    equal: true
+    affil: [qut]
 
-  - name: "Third Author"
+  - name: "Shaheer Mohamed"
     url: ""
     photo: ""
-    affil: [uni-b]
+    affil: [qut]
 
-  - name: "Senior Author"
+  - name: "Tharindu Fernando"
     url: ""
     photo: ""
-    affil: [uni-a]
+    affil: [qut]
+
+  - name: "Harshala Gammulle"
+    url: ""
+    photo: ""
+    affil: [qut]
+
+  - name: "Basura Fernando"
+    url: ""
+    photo: ""
+    affil: [astar]
+
+  - name: "Sanka Rasnayake"
+    url: ""
+    photo: ""
+    affil: [nus]
+
+  - name: "A V Subramanyam"
+    url: ""
+    photo: ""
+    affil: [iiitd]
+
+  - name: "Sridha Sridharan"
+    url: ""
+    photo: ""
+    affil: [qut]
+
+  - name: "Clinton Fookes"
+    url: ""
+    photo: ""
+    affil: [qut]
 
 affiliations:
-  uni-a:
-    name: "Your University"
-    url: "https://example.edu"
-  uni-b:
-    name: "Partner Institute"
-    url: "https://example.org"
+  qut:
+    name: "SAIVT, Queensland University of Technology"
+    url: "https://www.qut.edu.au/research/saivt"
+  astar:
+    name: "IHPC, A*STAR Singapore"
+    url: "https://www.a-star.edu.sg/ihpc"
+  nus:
+    name: "School of Computing, National University of Singapore"
+    url: "https://www.comp.nus.edu.sg/"
+  iiitd:
+    name: "IIIT Delhi"
+    url: "https://www.iiitd.ac.in/"
 
-# Optional institution logos in a row under the affiliations.
-# Put SVG or PNG files in assets/images/logos/. Delete the entries to hide.
+# Optional logo row under the affiliations. Add SVG/PNG files to
+# assets/images/logos/ and uncomment.
 logos: []
-  # - { src: "logos/university.svg", alt: "Your University", url: "https://example.edu" }
-  # - { src: "logos/institute.png",  alt: "Partner Institute", url: "https://example.org" }
+  # - { src: "logos/qut.svg",   alt: "Queensland University of Technology", url: "https://www.qut.edu.au" }
+  # - { src: "logos/astar.svg", alt: "A*STAR", url: "https://www.a-star.edu.sg" }

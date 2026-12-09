@@ -1,116 +1,95 @@
-
 # =============================================================================
-#  PROJECT PAGE CONFIG  —  edit this file first.
+#  PROJECT PAGE CONFIG
 # =============================================================================
-
 
 # --- Site basics -------------------------------------------------------------
-# Shown in the browser tab and in search results.
-title: "Project Name: A Short Descriptive Subtitle"
-description: "One or two sentences describing the paper. Used by search engines and for link previews on X, LinkedIn and Slack."
+title: "Corrupting Attention: Evasion-Based Adversarial Attacks on Encoder Attention in Detection Transformers"
+description: "An imperceptible, full-image attack that corrupts the encoder attention of detection transformers directly, reducing DETR-R50 from 42.1 to 0.97 mAP and DINO-Swin-L from 56.8 to 1.44 mAP on COCO."
 
-# Your GitHub Pages URL, split into origin + path:
-#   Project site   https://<user>.github.io/<repo>/   url: https://<user>.github.io   baseurl: "/<repo>"
-#   User site      https://<user>.github.io/          url: https://<user>.github.io   baseurl: ""
-#   Custom domain  https://example.com/               url: https://example.com        baseurl: ""
+# Served at https://parapet-research.github.io/attention-corruption-web/
+url: "https://parapet-research.github.io"
+baseurl: "/attention-corruption-web"
 
-
-url: "https://parapet-research.github.io"  #-------change this to your github account----
-baseurl: "/project--template"         #------change this to your repo name------
-
-
-
-# Image used when the page is shared on social media. 1200x630 works best.
-# Lives in assets/ , so this points at assets/figures/social-preview.jpg
 social_preview: "figures/social-preview.jpg"
 
 
 # --- Features ----------------------------------------------------------------
-# Render LaTeX with KaTeX.  Inline: $ ... $   Display: $$ ... $$
-# Set to false if your page has no equations (saves ~300 KB of downloads).
 math: true
-
-# Google Analytics 4 measurement id, e.g. "G-XXXXXXXXXX". Empty = disabled.
 google_analytics: ""
 
 
 # --- The page itself ---------------------------------------------------------
 project:
 
-  # Small label above the title: the venue, or "Preprint", or "" to hide it.
-  venue: "Preprint · 2026"
+  venue: "Preprint"
 
-  # The headline. Keep it short; the full paper title can go in `tagline`.
-  title: "Project Name"
+  title: "Corrupting Attention"
 
-  # One sentence under the title. The elevator pitch, not the abstract.
-  tagline: "A single clear sentence saying what the paper does and why it matters."
+  tagline: "Detection transformers collapse when their encoder attention is attacked directly, with no patch, no detection loss, and a perturbation you cannot see."
 
-  # Buttons under the author list.
-  # icon: paper · arxiv · github · video · data · poster · slides · quote · link
-  # Give exactly one `primary: true` to get the filled accent style.
   links:
     - label: "Paper"
-      url: "#"
+      url: "https://arxiv.org/pdf/2608.06674"
       icon: "paper"
       primary: true
     - label: "arXiv"
-      url: "#"
+      url: "https://arxiv.org/abs/2608.06674"
       icon: "arxiv"
-    - label: "Code"
-      url: "#"
-      icon: "github"
+    # TODO: uncomment once the code is public.
+    # - label: "Code"
+    #   url: "https://github.com/parapet-research/..."
+    #   icon: "github"
     - label: "BibTeX"
       url: "#bibtex"
       icon: "quote"
 
-  # Sticky top-bar navigation. Each `id` must match a heading id in index.md,
-  # which you set with the `{#some-id}` suffix on a `##` heading.
-  # Five items or fewer keeps it on one line on a laptop.
   nav:
-    - { label: "Overview",  id: "overview" }
-    - { label: "Method",    id: "method" }
-    - { label: "Results",   id: "results" }
-    - { label: "Ablations", id: "ablations" }
-    - { label: "BibTeX",    id: "bibtex" }
+    - { label: "Overview",   id: "overview" }
+    - { label: "Method",     id: "method" }
+    - { label: "Results",    id: "results" }
+    - { label: "Conclusion", id: "conclusion" }
+    - { label: "BibTeX",     id: "bibtex" }
 
-  # Teaser shown full width directly under the hero.
-  # Put the file in assets/figures/. Use "" for src to hide the teaser.
-  # An .mp4 here is embedded as a muted, looping, autoplaying video instead.
+  # Teaser under the title: a short muted, looping, autoplaying video.
+  #   Video:  assets/figures/teaser.mp4   (H.264 MP4, ~3 MB is fine)
+  #   Poster: assets/figures/teaser-poster.jpg
+  # The poster is shown while the video loads, and in its place until the
+  # video file exists, so the page looks finished before the video is added.
+  # For no layout jump, make the poster a frame of the video (same aspect ratio).
   teaser:
-    src: "figures/teaser.jpg"
-    alt: "Describe the figure for screen readers and for when the image fails to load."
-    caption: "A short caption. **Bold the takeaway** so a skimming reader gets it in one line."
+    src: "figures/teaser.mp4"
+    poster: "figures/teaser-poster.jpg"
+    alt: "Detections and final-layer encoder attention for DETR-R50 and DINO-Swin-L on a benign image, under AFOG, and under our attack. Under our attack the detections vanish or become a single wrong box and the attention loses its structure."
+    caption: "**Detections and final-layer encoder attention** for DETR-R50 (top) and DINO-Swin-L (bottom). AFOG leaves the attention partly intact and several objects are still detected, whereas **our attack corrupts the attention and detection collapses.**"
 
-  # Citation block at the bottom of the page. Leave as "" to hide it.
   bibtex: |
-    @article{yourname2026projectname,
-      title   = {Project Name: A Short Descriptive Subtitle},
-      author  = {Lastname, First and Coauthor, Second},
-      journal = {arXiv preprint arXiv:0000.00000},
+    @article{jayasundara2026corrupting,
+      title   = {Corrupting Attention: Evasion-Based Adversarial Attacks on
+                 Encoder Attention in Detection Transformers},
+      author  = {Jayasundara, Ridma and Mohamed, Shaheer and Fernando, Tharindu
+                 and Gammulle, Harshala and Fernando, Basura and Rasnayake, Sanka
+                 and Subramanyam, A V and Sridharan, Sridha and Fookes, Clinton},
+      journal = {arXiv preprint arXiv:2608.06674},
       year    = {2026}
     }
 
-  # Optional paragraph shown just above the citation block. "" to hide.
   acknowledgements: ""
 
   footer:
-    # A "built from the ... template" credit line. Keeping it is appreciated
-    # but entirely optional — set to false to remove it.
     template_credit: false
 
 
 # --- Jekyll internals (safe to ignore) ---------------------------------------
 markdown: kramdown
 kramdown:
-  input: GFM                 # GitHub-flavoured markdown: tables, fenced code blocks
+  input: GFM
   hard_wrap: false
-  math_engine: null          # KaTeX handles the math instead of kramdown
+  math_engine: null
   syntax_highlighter: rouge
 
 exclude:
   - README.md
-  - GUIDE.md          # the template's own docs, not part of your site
+  - GUIDE.md
   - GUIDE.pdf
   - Gemfile
   - Gemfile.lock

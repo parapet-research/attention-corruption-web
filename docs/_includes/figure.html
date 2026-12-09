@@ -24,6 +24,9 @@
    pad      "true" adds breathing room inside the mat. Use for vector diagrams
             and anything with a transparent background.
    zoom     "false" disables click-to-enlarge.
+   poster   videos only. An image shown while the video loads, and in its
+            place if the video is missing, e.g. "figures/teaser-poster.jpg".
+            Make it a frame of the video so nothing jumps when it starts.
 ================================================================================
 {%- endcomment -%}
 
@@ -36,7 +39,7 @@
   <div class="fig__media">
     {%- if is_video -%}
       <video src="{{ src }}" autoplay loop muted playsinline
-             {% if include.poster %}poster="{{ include.poster | prepend: '/assets/' | relative_url }}"{% endif %}
+             {% if include.poster and include.poster != "" %}poster="{{ include.poster | prepend: '/assets/' | relative_url }}"{% endif %}
              aria-label="{{ include.alt }}"></video>
     {%- else -%}
       <img src="{{ src }}" alt="{{ include.alt }}" loading="lazy" decoding="async"

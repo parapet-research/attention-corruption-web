@@ -555,7 +555,8 @@ hr {
   max-width: 100%;
   margin-inline: auto;
 }
-.teaser .fig__media img {
+.teaser .fig__media img,
+.teaser .fig__media video {
   width: auto;
   max-width: 100%;
   max-height: 76vh;
